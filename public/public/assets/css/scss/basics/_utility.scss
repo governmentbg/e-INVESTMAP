@@ -1,0 +1,306 @@
+.box-shadow {
+    filter: drop-shadow(0px 180px 50px rgba(67, 41, 24, 0)) drop-shadow(0px 115px 46px rgba(67, 41, 24, 0.01)) drop-shadow(0px 65px 39px rgba(67, 41, 24, 0.05)) drop-shadow(0px 29px 29px rgba(67, 41, 24, 0.09)) drop-shadow(0px 7px 16px rgba(67, 41, 24, 0.1));
+    box-shadow: 0px 30px 8px 0px rgba(0, 0, 0, 0.00), 0px 19px 8px 0px rgba(0, 0, 0, 0.01), 0px 11px 6px 0px rgba(0, 0, 0, 0.02), 0px 5px 5px 0px rgba(0, 0, 0, 0.03), 0px 1px 3px 0px rgba(0, 0, 0, 0.04);
+    ;
+}
+
+.u-send {
+    background-image: url(../images/svg/arrow-right-green.svg);
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.u-label {
+    color: black;
+    margin-bottom: $main-gutter-xxs;
+    font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: 0.01563rem;
+    text-transform: uppercase;
+}
+
+.u-title {
+    margin-bottom: 0;
+    font-weight: 700;
+    font-size: 1.125rem;
+
+}
+
+.btn {
+    font-weight: 700;
+    padding: $main-gutter-m $main-gutter-l;
+    border-radius: 0;
+    border: none;
+}
+
+.btn-primary {
+    color: $dark-green;
+    background-color: $light-green;
+
+
+    &:hover,
+    &:focus {
+        color: $dark-blue;
+        background-color: $light-blue;
+    }
+}
+
+.btn-transparent {
+    color: black;
+    background-color: white;
+    border: 1px solid $border-inverted;
+
+    &:hover,
+    &:focus {
+        background-color: $border-inverted
+    }
+}
+
+.btn-inverted {
+    color: $dark-blue;
+    background-color: $light-blue;
+
+    &:hover,
+    &:focus {
+        color: $dark-green;
+        background-color: $light-green;
+    }
+}
+
+.bordered-grid {
+    &__list {
+        @include list;
+        display: grid;
+        row-gap: $main-gutter;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    &__item {
+        font-size: 1rem;
+        padding: $main-gutter-m;
+        border-right: 1px dotted transparent;
+
+        &>a:has(+ .bordered-grid__link) {
+            display: block;
+            margin-bottom: $main-gutter-sm;
+            font-size: 0.75rem;
+        }
+    }
+
+    &__link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        // height: 100%;
+        width: 100%;
+        padding: 0 $main-gutter-m;
+        margin-bottom: 0;
+
+        color: #000;
+        text-align: center;
+        font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.01563rem;
+        text-transform: uppercase;
+
+        &:hover,
+        &:focus {
+            // pointer-events: none;
+            cursor: auto;
+            color: $text-brand;
+        }
+
+
+
+    }
+
+    &:has(.bordered-grid__link) {
+        .bordered-grid__item {
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+    }
+
+    @include respond-max(lg) {
+        &__item {
+            align-items: center;
+        }
+    }
+
+    @include respond-max(md) {
+        &__list {
+            grid-template-rows: auto;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        &__item {
+            margin-bottom: $main-gutter-m;
+            width: 100%;
+
+            border-color: transparent;
+        }
+    }
+
+
+    @include respond-min(md) {
+        &__list {
+            display: grid;
+
+            // justify-content: space-evenly;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+
+        }
+
+        &__item {
+            flex-basis: 0;
+
+            &:not(:last-child) {
+                border-color: $border-secondary;
+            }
+        }
+    }
+}
+
+.u-title-big {
+    font-family: "Sofia", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    letter-spacing: 0.01563rem;
+
+    span {
+        margin-bottom: $main-gutter-xs;
+        font-size: 1.125rem;
+
+    }
+}
+
+.u-title-icon {
+    max-width: 20vw;
+    display: flex;
+    align-items: flex-end;
+
+
+    &:after {
+        content: "";
+        display: block;
+        margin-left: auto;
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+
+    &--electricity:after {
+        background-image: url(../images/svg/icon-electricity.svg);
+    }
+
+    &--airport:after {
+        background-image: url(../images/svg/icon-airport.svg);
+    }
+
+    &--highway:after {
+        background-image: url(../images/svg/icon-highway.svg);
+    }
+
+    &--seaport:after {
+        background-image: url(../images/svg/icon-seaport.svg);
+    }
+
+    &--trainstation:after {
+        background-image: url(../images/svg/icon-trainstation.svg);
+    }
+
+    &--uni:after {
+        background-image: url(../images/svg/icon-uni.svg);
+    }
+
+    &--person:after {
+        background-image: url(../images/svg/icon-person.svg);
+    }
+}
+
+.icon {
+    margin-bottom: 0;
+    padding: $main-gutter;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: $main-gutter-sm;
+    width: 100%;
+    aspect-ratio: 1/1;
+
+    font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    border: 1px solid $border-inverted;
+    border-radius: 2px;
+
+    &:before {
+        content: "";
+        display: block;
+
+        width: 2.125rem;
+        height: 2.125rem;
+
+
+
+        background-position: center;
+        background-repeat: no-repeat;
+
+    }
+
+    &--yes:before {
+        background-image: url(../images/svg/icon-yes.svg);
+    }
+
+    &--no:before {
+        background-image: url(../images/svg/icon-no.svg);
+    }
+}
+
+hgroup:has(.u-title-big) {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    .u-title-big {
+        margin-top: auto;
+    }
+}
+
+@include respond-max(md) {
+    .icon {
+        max-width: 100px;
+    }
+
+    .u-title-icon {
+        max-width: 100%;
+    }
+
+    .u-title-big {
+        font-size: 1.5rem;
+    }
+}
+
+
+@include respond-min(md) {
+    .w-20 {
+        width: 30%;
+    }
+}
+
+
+@include respond-min(lg) {
+    .w-20 {
+        width: 20%;
+    }
+}

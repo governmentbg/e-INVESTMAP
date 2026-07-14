@@ -1,0 +1,48 @@
+on: push
+jobs:
+    test:
+        runs-on: docker
+        steps:
+            - name: Check out repository code
+              uses: actions/checkout@v4
+            - name: Setup PHP with PECL extension
+              uses: https://github.com/shivammathur/setup-php@v2
+              with:
+                php-version: '8.4'
+            - name: Cache vendor
+              id: cache-vendor
+              uses: actions/cache@v4
+              with:
+                path: vendor
+                key: ${{ runner.os }}-phpvendor-${{ hashFiles('composer.lock') }}
+            - name: Install dependencies
+              if: steps.cache-vendor.outputs.cache-hit != 'true'
+              run: composer install --no-scripts --no-interaction
+            - name: Cache tools
+              id: cache-tools
+              uses: actions/cache@v4
+              with:
+                path: tools/*.phar
+                key: ${{ runner.os }}-phptools-${{ hashFiles('tools/download.php') }}
+            - name: Download tools
+              if: steps.cache-tools.outputs.cache-hit != 'true'
+              run: php tools/download.php
+            - name: Dump autoloader
+              run: composer du
+            - name: Set permissions
+              run: php scripts/run.php permissions
+            - name: PHPStan
+              run: composer phpstan
+            - name: Psalm
+              run: composer psalm
+            - name: PHPMD
+              run: composer phpmd
+            - name: PHPCS
+              run: composer phpcs
+            - name: PHPUnit
+              run: |
+                touch db.sqlite
+                echo "DATABASE = \"sqlite://\${__DIR__}/db.sqlite\"" >> .env
+                composer database-test
+                composer phpunit
+

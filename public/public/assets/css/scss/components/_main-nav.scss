@@ -1,0 +1,11 @@
+.main-nav {
+    height: 100%;
+
+    &__list {
+        display: flex;
+
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 0;
+    }
+}

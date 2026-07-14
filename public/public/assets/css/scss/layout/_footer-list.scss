@@ -1,0 +1,18 @@
+.footer-title {
+    min-height: calc(1rem + 1rem + 1.125rem);
+    margin-bottom: 0.75rem
+}
+
+.footer-list {
+    @include list;
+
+    li:not(:last-child){
+        margin-bottom: $main-gutter-xs;
+    }
+   
+    a:not([class]){
+        color: $text-color;
+        font-size: 1rem;
+        line-height: 1.25;
+    }
+}
