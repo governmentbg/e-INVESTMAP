@@ -1,0 +1,61 @@
+//Colors Scheme
+$primary: black;
+$secondary: grey;
+
+$light-green: #26CF7B;
+$dark-green: #0E4E2E;
+$mint-green: #E9FAF2;
+
+$light-blue: #21CAE1;
+$dark-blue: #0B4851;
+
+$dark-yellow: #514E0B;
+$light-yellow: #E1D721;
+
+$dark-orange: #51320B;
+$light-orange: #E18C23;
+
+$dark-purple: #370B51;
+$light-purple: #9B23E1;
+
+$dark-coral: #51180B;
+$light-coral: #E14623;
+$uni-dark: #E14623;
+
+$dark-magenta: #510B38;
+$light-magenta: #E1239F;
+
+$light-grey: #E7E9EE;
+
+$text-color: $primary;
+$text-primary: #00072B;
+$text-brand: #0023D8;
+$text-secondary: #4D516B;
+$text-disabled: #808395;
+
+$link-idle: #0023D8;
+$link-hover: #FC5830;
+
+$border-primary: #253264;
+$border-brand: #0023D8;
+$border-secondary: #7C84A2;
+$border-inverted: #D3D6E0;
+
+$surface-primary: white;
+$surface-brand: #0023D8;
+
+$main-gutter: 0.5rem;
+
+
+
+$main-gutter-xs: $main-gutter *0.5;
+$main-gutter-xxs: $main-gutter * 0.25;
+$main-gutter-sm: $main-gutter;
+
+$main-gutter-m: $main-gutter*2;
+$main-gutter-l: $main-gutter*4;
+$main-gutter-xl: $main-gutter*6;
+$main-gutter-2xl: $main-gutter*8;
+
+$shadow-1: 0 2px 10px 0 rgba(0, 22, 46, 0.2);
+$shadow-2: 0 2px 20px 0 rgba(0, 22, 46, 0.2);

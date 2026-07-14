@@ -1,0 +1,111 @@
+.pagination {
+    &__list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        list-style: none;
+
+
+        li {
+            display: inline-block;
+        }
+    }
+
+    &__link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 40px;
+        height: 40px;
+        padding: 5px;
+
+        color: $primary;
+
+        border: 1px solid transparent;
+
+        background-position: center;
+        background-repeat: no-repeat;
+
+        // transition: all 0.3s ease;
+
+        &:hover,
+        &:focus {
+            color: $secondary;
+            background-color: rgba($secondary, 0.2);
+        }
+
+
+        &.active {
+
+            border-color: $secondary;
+        }
+
+        &.disabled {
+            color: $secondary;
+        }
+
+        &--first {
+            background-image: url(../images/svg/pagination-first.svg);
+
+            &:hover,
+            &:focus {
+                background-image: url(../images/svg/pagination-first-hover.svg);
+            }
+
+            &.disabled {
+                background-image: url(../images/svg/pagination-first-disabled.svg);
+            }
+
+        }
+
+        &--prev {
+            background-image: url(../images/svg/pagination-prev.svg);
+
+            &:hover,
+            &:focus {
+                background-image: url(../images/svg/pagination-prev-hover.svg);
+            }
+
+            &.disabled {
+                background-image: url(../images/svg/pagination-prev-disabled.svg);
+            }
+        }
+
+        &--next {
+            background-image: url(../images/svg/pagination-next.svg);
+
+            &:hover,
+            &:focus {
+                background-image: url(../images/svg/pagination-next-hover.svg);
+            }
+
+            &.disabled {
+                background-image: url(../images/svg/pagination-next-disabled.svg);
+            }
+        }
+
+        &--last {
+            background-image: url(../images/svg/pagination-last.svg);
+
+            &:hover,
+            &:focus {
+                background-image: url(../images/svg/pagination-last-hover.svg);
+            }
+
+            &.disabled {
+                background-image: url(../images/svg/pagination-last-disabled.svg);
+            }
+        }
+
+
+    }
+}
+
+@include respond-max(md) {
+    .pagination {
+        &__list {
+            flex-wrap: wrap;
+        }
+    }
+}

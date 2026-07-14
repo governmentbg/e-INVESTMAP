@@ -1,0 +1,123 @@
+.banner-carousel {
+    position: relative;
+
+    width: 100%;
+    // min-height: 200px;
+
+    overflow: hidden;
+
+    &__container {
+        display: flex;
+        align-items: center;
+    }
+
+    &__track {
+        display: flex;
+        justify-content: center;
+        transition: transform 0.3s ease-in-out;
+    }
+
+
+    &__item {
+        flex: 0 0 auto;
+        /* Adjust for 5 images per row */
+        width: 20%;
+
+        box-sizing: border-box;
+        padding: $main-gutter-xs;
+        border: none;
+
+
+        // img {
+
+        //     width: 100%;
+        //     height: 200px;
+        //     display: block;
+        //     object-fit: contain;
+
+        //     border-radius: 2px;
+        // }
+    }
+
+    &__nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        pointer-events: none;
+    }
+}
+
+.banner-carousel__container {
+    display: flex;
+    padding-top: $main-gutter-l;
+    padding-bottom: $main-gutter-l;
+
+
+    button {
+        display: block;
+        width: 40px;
+        height: 40px;
+        background-color: transparent;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        cursor: pointer;
+
+        &:disabled {
+            opacity: 0;
+        }
+    }
+}
+
+.banner-carousel__prev {
+    background-image: url(../images/svg/chevron-left.svg);
+}
+
+.banner-carousel__next {
+    background-image: url(../images/svg/chevron-right.svg);
+}
+
+.banner-carousel__title {
+    color: $primary;
+    text-align: center;
+}
+
+.banner-carousel--medium {
+    background-color: $secondary;
+}
+
+@media screen and (min-width: 768px) and (max-width:1200px) {
+    .banner-carousel__track {
+        gap: $main-gutter-2xl;
+    }
+}
+
+@include respond-max(md) {
+    .banner-carousel__track {
+        justify-content: flex-start;
+
+    }
+
+    .banner-carousel__item {
+        width: 33%;
+    }
+}
+
+@include respond-max(sm) {
+    .banner-carousel__item {
+        width: 50%;
+    }
+}
+
+.banner-carousel--light,
+.banner-carousel--medium {
+    &:has(*.banner-carousel__title) {
+
+        padding-top: $main-gutter-2xl;
+        padding-bottom: $main-gutter-2xl;
+
+    }
+}

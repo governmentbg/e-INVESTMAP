@@ -1,0 +1,90 @@
+.news-card-carousel {
+    --card-height: 470px;
+
+
+    width: 100%;
+    z-index: 0;
+
+
+    .carousel-mini-slides {
+        height: calc(var(--card-height) + #{$main-gutter});
+    }
+
+    .carousel-mini-nav-btn {
+        border-radius: 2px;
+        background-color: $dark-blue;
+
+        &--active {
+            background-color: $light-green;
+        }
+    }
+
+
+    .carousel-mini-nav {
+        top: calc(100% + #{$main-gutter-m}) !important;
+        display: none;
+    }
+
+
+    .carousel-mini-prev,
+    .carousel-mini-next {
+        top: 0;
+        height: 100%;
+        z-index: 2;
+        padding: 0;
+        border-radius: 0;
+
+        background-color: transparent;
+        opacity: 1;
+
+        &:before {
+            content: '';
+            display: block;
+            height: 100%;
+            width: 32px;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 16px;
+        }
+
+        &:hover,
+        &:focus {
+            border-color: transparent;
+        }
+
+        background-color: transparent;
+        z-index: 1;
+
+    }
+
+    .carousel-mini-prev:before {
+        background-image: url(../../assets/images/svg/chevron-left.svg);
+    }
+
+    .carousel-mini-next:before {
+        background-image: url(../../assets/images/svg/chevron-right.svg);
+    }
+
+    .carousel-mini-prev {
+        margin-left: -#{$main-gutter-xl}
+    }
+
+    .carousel-mini-next {
+        margin-right: -#{$main-gutter-xl};
+    }
+}
+
+@include respond-max(lg) {
+    .news-card-carousel {
+        --card-height: 1000px;
+
+        .carousel-mini-prev {
+            margin-left: -#{$main-gutter-sm}
+        }
+
+        .carousel-mini-next {
+            margin-right: -#{$main-gutter-sm};
+        }
+    }
+
+}

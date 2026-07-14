@@ -1,0 +1,114 @@
+.document {
+    --document-color: pink;
+
+    position: relative;
+    display: flex;
+    height: 100%;
+    width: 100%;
+    flex-direction: column;
+    gap: $main-gutter-m;
+
+    padding: $main-gutter-m ;
+
+    border: 1px solid $border-secondary;
+    border-radius: 2px;
+    color: black;
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+
+        font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+
+        border: 1px solid var(--document-color);
+
+        p {
+            margin-bottom: 0;
+            padding: $main-gutter-sm;
+            line-height: 1;
+        }
+    }
+
+    &__type {
+        padding: $main-gutter-sm;
+
+        color: white;
+        text-transform: uppercase;
+        line-height: 1;
+
+        background-color: var(--document-color);
+    }
+
+    &__title {
+
+        font-family: Montserrat;
+        font-size: 0.75rem;
+        line-height: 1.33;
+
+        letter-spacing: 0.01563rem;
+        text-transform: uppercase;
+    }
+
+    &__desctiption {
+        margin-top: auto;
+        margin-bottom: 0;
+    }
+
+    &:hover,
+    &:focus {
+        color: inherit;
+        border-color: var(--document-color);
+        background-color: #EDEEF2;
+
+        &::after {
+            display: block;
+            bottom: -#{$main-gutter};
+            opacity: 1;
+        }
+    }
+
+    &:after {
+        display: block;
+        opacity: 0;
+        content: "";
+        position: absolute;
+        bottom: #{$main-gutter-l};
+        right: $main-gutter;
+
+        width: 1.5rem;
+        height: 1.5rem;
+        background-color: var(--document-color);
+        background-image: url(../images/svg/icon-arrow-down.svg);
+        background-position: center;
+        background-repeat: no-repeat;
+        border-radius: 6px;
+
+        transition: all 0.3s ease;
+    }
+}
+
+.document {
+    &--pdf {
+        --document-color: #EA1212;
+    }
+
+    &--xlsx {
+        --document-color: #009060;
+    }
+
+    &--docx {
+        --document-color: #006BEA;
+    }
+
+    &--zip {
+        --document-color: #CF8326;
+    }
+
+    &--jpg {
+        --document-color: #7C84A2;
+    }
+}

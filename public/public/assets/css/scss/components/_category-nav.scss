@@ -1,0 +1,106 @@
+.category-nav {
+    margin-top: $main-gutter-xl;
+    margin-bottom: $main-gutter-l;
+
+    &__list {
+        @include list;
+        display: flex;
+
+        justify-content: center;
+
+    }
+
+    &__item {
+        width: 25%;
+    }
+
+    &__item:not(:first-child) {
+
+        border-left: 1px dotted $border-secondary;
+
+    }
+
+    &__link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        width: 100%;
+        padding: 0 $main-gutter-m;
+
+        color: #000;
+        text-align: center;
+        font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.01563rem;
+        text-transform: uppercase;
+
+        &:hover,
+        &:focus {
+            color: $text-brand;
+        }
+
+    }
+}
+
+@include respond-max(lg) {
+    .category-nav {
+        &__list {
+            flex-wrap: wrap;
+            gap: $main-gutter;
+
+        }
+
+        &__item {
+
+            width: 20%;
+            min-height: 3rem;
+        }
+
+        &__link {
+            font-size: 0.65rem;
+        }
+    }
+}
+
+@include respond-max(md) {
+    .category-nav {
+        &__item {
+            width: 30%;
+            min-height: 3rem;
+
+            // &:last-child,
+            // &:nth-child(3) {
+            //     border-color: transparent;
+            // }
+
+
+        }
+
+        &__link {
+            font-size: 0.65rem;
+        }
+    }
+}
+
+@include respond-max(sm) {
+    .category-nav {
+        &__item {
+
+            width: 45%;
+            min-height: 3rem;
+
+            // &:last-child,
+            &:nth-child(2n+1) {
+                border-color: transparent;
+            }
+
+
+        }
+
+        &__link {
+            font-size: 0.65rem;
+        }
+    }
+}

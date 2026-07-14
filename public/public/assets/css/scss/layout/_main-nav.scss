@@ -1,0 +1,195 @@
+.main-nav {
+    display: flex;
+    height: 100%;
+    width: 100%;
+
+    &__list {
+        display: flex;
+        list-style: none;
+        padding-left: 0;
+        margin-bottom: 0;
+    }
+
+    &__link,
+    &__login {
+        display: flex;
+
+        align-items: center;
+        height: 100%;
+        color: $text-primary;
+        font-family: "Montserrat";
+        font-size: 0.75rem;
+        letter-spacing: 0.01563rem;
+        text-transform: uppercase;
+    }
+
+    &__link {
+        position: relative;
+        padding: $main-gutter-sm;
+        justify-content: center;
+        font-weight: 600;
+        flex-direction: column;
+
+
+
+        &:hover,
+        &:focus {
+            color: $link-idle;
+
+            &:after {
+                content: "";
+                display: block;
+                position: absolute;
+                bottom: 0;
+                width: 100%;
+                height: 3px;
+                // flex: 0 0 2px;
+
+                background-color: $border-brand;
+            }
+        }
+    }
+
+    &__login {
+        align-self: center;
+        padding: $main-gutter-m $main-gutter-l;
+        font-weight: 700;
+
+        border: 2px solid $border-primary;
+
+        &:hover,
+        &:focus {
+            color: white;
+            background-color: $border-primary;
+        }
+    }
+
+    li:has(.main-nav__login) {
+        align-self: center;
+    }
+
+    &__language-toggle {
+        display: block;
+        height: 100%;
+
+
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+}
+
+html[lang*="bg"] .main-nav__language-toggle {
+    background-image: url(../images/svg/uk-flag.svg);
+}
+
+html[lang*="en"] .main-nav__language-toggle {
+    background-image: url(../images/svg/bg-flag.svg);
+}
+
+@include respond-max(lg) {
+    .main-nav {
+        height: calc(100vh - 64px - 150px);
+        padding-top: $main-gutter-m;
+        background-color: $surface-primary;
+        justify-content: center;
+        align-items: center;
+
+        &__toggler {
+            display: block;
+            width: 100%;
+            height: 52px;
+            // flex: 0 0 40px;
+            padding: $main-gutter;
+
+            background-color: transparent;
+            background-repeat: no-repeat;
+            background-position: center;
+
+            &[aria-expanded="false"] {
+                background-image: url(../images/svg/mobile-nav-open.svg);
+            }
+
+            &[aria-expanded="true"] {
+                background-image: url(../images/svg/mobile-nav-close.svg);
+            }
+
+            &:hover,
+            &:focus {
+                background-color: white;
+            }
+        }
+
+
+
+        &__toggler[aria-expanded="false"]+.main-nav {
+            display: none;
+        }
+
+        &__toggler[aria-expanded="true"]+.main-nav {
+            display: block;
+        }
+
+        &__list {
+            flex-direction: column;
+        }
+
+        &__language-toggle {
+            height: 40px;
+        }
+
+        li:nth-child(3) {
+            padding-top: $main-gutter-2xl;
+        }
+    }
+}
+
+@include respond-min(lg) {
+    .main-nav {
+        display: flex;
+        justify-content: flex-end;
+        height: 100%;
+        width: 100%;
+
+
+        &__toggler {
+            display: none;
+        }
+
+        &__link,
+        &__login {
+            display: flex;
+
+            align-items: center;
+            height: 100%;
+            color: $text-primary;
+            font-family: "Montserrat";
+            font-size: 0.75rem;
+            letter-spacing: 0.01563rem;
+            text-transform: uppercase;
+        }
+
+        &__link {
+            position: relative;
+            padding: $main-gutter-sm;
+            justify-content: center;
+            font-weight: 600;
+            flex-direction: column;
+        }
+
+        li.main-nav-spacer {
+            padding-left: $main-gutter-xl;
+        }
+
+        &__language-toggle {
+            width:calc(#{$main-gutter-m*2} + 32px);
+            height: 100%;
+        }
+    }
+
+}
+
+@media (orientation:landscape) and (hover: none) and (pointer: coarse) and (max-width: 1280px) {
+    .main-nav {
+        height: 100%;
+    }
+}
